@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<form th:action="${team != null} ? @{/teams/edit/{id}(id=${team.id})} : @{/teams/add}"
+      method="post">
+    <label>Name:
+        <input name="name" type="text" th:value="${team?.name}">
+    </label>
+    <label>City:
+        <input name="city" type="text" th:value="${team?.city}">
+    </label>
+
+    <label>League:
+        <select name="leagueId">
+            <option th:each="l : ${leagues}"
+                    th:value="${l.id}"
+                    th:text="${l.name}"
+                    th:selected="${team?.league?.id == l.id}"></option>
+        </select>
+    </label>
+
+    <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>

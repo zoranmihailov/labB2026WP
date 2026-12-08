@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Team Manager - Choose a Team</title>
+    <style type="text/css">
+        body {
+            width: 800px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Welcome to the Team Manager</h1>
+</header>
+<main>
+    <h2>Choose a team:</h2>
+    <p th:if="${errorMessage != null}" th:text="${errorMessage}" style="color: red;"></p>
+    <form action="/players" method="GET">
+        <!-- Display radio buttons for each team,
+             the value should be the team id
+             and the displayed text should be:
+             Name: <name>, City: <city>, Players: <number of players> -->
+        <div th:each="team : ${teams}">
+            <input type="radio" th:name="teamId" th:value="${team.id}" required>
+            <span th:text="'Name: '+${team.name}+', City: '+${team.city}+', Players: '+${team.players.size()}+' League: '+${team.league.name}"></span>
+        </div>
+        <input type="submit" value="Submit">
+    </form>
+
+    <form th:action="@{/teams}" method="get">
+        <label>League:
+            <select name="leagueId">
+                <option value="">All leagues</option>
+                <option th:each="l : ${leagues}"
+                        th:value="${l.id}"
+                        th:text="${l.name}"
+                        th:selected="${l.id == leagueId}"></option>
+            </select>
+        </label>
+        <button type="submit">Filter</button>
+    </form>
+
+    <table>
+        <tr th:each="team : ${teams}">
+            <td th:text="${team.name}"></td>
+            <td th:text="${team.city}"></td>
+            <td th:text="${team.players.size()}"></td>
+            <td th:text="${team.league.name}"></td>
+            <td>
+                <a th:href="@{/teams/team-form/{id}(id=${team.id})}">Edit</a>
+            </td>
+            <td>
+                <form th:action="@{/teams/delete/{id}(id=${team.id})}" th:method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <a th:href="@{/teams/team-form}">Add new team</a>
+</main>
+</body>
+</html>
