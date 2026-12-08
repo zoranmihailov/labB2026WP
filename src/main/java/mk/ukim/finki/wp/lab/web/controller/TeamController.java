@@ -1,8 +1,8 @@
-package mk.ukim.finki.wp.labbwp.web.controller;
+package mk.ukim.finki.wp.lab.web.controller;
 
-import mk.ukim.finki.wp.labbwp.model.Team;
-import mk.ukim.finki.wp.labbwp.service.LeagueService;
-import mk.ukim.finki.wp.labbwp.service.TeamService;
+import mk.ukim.finki.wp.lab.model.Team;
+import mk.ukim.finki.wp.lab.service.LeagueService;
+import mk.ukim.finki.wp.lab.service.TeamService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,17 +23,18 @@ public class TeamController {
     }
 
     @GetMapping("/")
-    public String home(Model model) {
+    public String home() {
         return "redirect:/teams";
     }
 
     @GetMapping("/teams")
-    public String getTeamsPage(@RequestParam(required = false) String errorMessage, @RequestParam(required = false) Long leagueId, Model model){
+    public String getTeamsPage(@RequestParam(required = false) String errorMessage,
+                               @RequestParam(required = false) Long leagueId,
+                               Model model) {
         model.addAttribute("errorMessage", errorMessage);
-        if(leagueId == null){
+        if (leagueId == null) {
             model.addAttribute("teams", teamService.listTeams());
-        }
-        else{
+        } else {
             model.addAttribute("teams", teamService.findAllByLeague(leagueId));
         }
         model.addAttribute("leagues", leagueService.listLeagues());
@@ -44,11 +45,11 @@ public class TeamController {
     @PostMapping("/teams/add")
     public String saveTeam(@RequestParam String name,
                            @RequestParam String city,
-                           @RequestParam Long leagueId){
-        try{
+                           @RequestParam Long leagueId) {
+        try {
             teamService.create(name, city, leagueId);
-        } catch (IllegalArgumentException e){
-            return "redirect:/teams?errorMessage="+ URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            return redirectWithError(e.getMessage());
         }
         return "redirect:/teams";
     }
@@ -57,43 +58,46 @@ public class TeamController {
     public String editTeam(@PathVariable Long teamId,
                            @RequestParam String name,
                            @RequestParam String city,
-                           @RequestParam Long leagueId){
+                           @RequestParam Long leagueId) {
         try {
             teamService.update(teamId, name, city, leagueId);
-        } catch (IllegalArgumentException e){
-            return "redirect:/teams?errorMessage="+ URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            return redirectWithError(e.getMessage());
         }
         return "redirect:/teams";
     }
 
-
     @PostMapping("/teams/delete/{id}")
-    public String deleteTeam(@PathVariable Long id){
+    public String deleteTeam(@PathVariable Long id) {
         try {
             teamService.deleteById(id);
         } catch (IllegalArgumentException e) {
-            return "redirect:/teams?errorMessage=" + URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
+            return redirectWithError(e.getMessage());
         }
         return "redirect:/teams";
     }
 
     @GetMapping("/teams/team-form/{id}")
-    public String getEditTeamForm(@PathVariable Long id, Model model){
+    public String getEditTeamForm(@PathVariable Long id, Model model) {
         Team team;
-        try{
+        try {
             team = teamService.findById(id);
-        }catch (IllegalArgumentException e){
-            return "redirect:/teams?errorMessage="+ URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            // fix: the spec requires exactly errorMessage=TeamNotFound (not the service message)
+            return "redirect:/teams?errorMessage=TeamNotFound";
         }
         model.addAttribute("team", team);
         model.addAttribute("leagues", leagueService.listLeagues());
         return "team-form";
     }
 
-
     @GetMapping("/teams/team-form")
-    public String getAddTeamPage(Model model){
+    public String getAddTeamPage(Model model) {
         model.addAttribute("leagues", leagueService.listLeagues());
         return "team-form";
+    }
+
+    private String redirectWithError(String message) {
+        return "redirect:/teams?errorMessage=" + URLEncoder.encode(message, StandardCharsets.UTF_8);
     }
 }

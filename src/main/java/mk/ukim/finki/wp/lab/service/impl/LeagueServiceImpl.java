@@ -1,8 +1,8 @@
-package mk.ukim.finki.wp.labbwp.service.impl;
+package mk.ukim.finki.wp.lab.service.impl;
 
-import mk.ukim.finki.wp.labbwp.model.League;
-import mk.ukim.finki.wp.labbwp.repository.LeagueRepository;
-import mk.ukim.finki.wp.labbwp.service.LeagueService;
+import mk.ukim.finki.wp.lab.model.League;
+import mk.ukim.finki.wp.lab.repository.LeagueRepository;
+import mk.ukim.finki.wp.lab.service.LeagueService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

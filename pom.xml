@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>mk.ukim.finki.wp</groupId>
-    <artifactId>labB-WP</artifactId>
+    <artifactId>lab</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>labB-WP</name>
-    <description>labB-WP</description>
+    <name>lab</name>
+    <description>lab</description>
     <url/>
     <licenses>
         <license/>

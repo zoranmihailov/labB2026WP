@@ -19,16 +19,22 @@
     <h1>Welcome to the Team Manager</h1>
 </header>
 <main>
-    <h2>Choose a team:</h2>
+    <!-- errorMessage at the top of the page, in red, only if it exists -->
     <p th:if="${errorMessage != null}" th:text="${errorMessage}" style="color: red;"></p>
+    <h2>Choose a team:</h2>
     <form action="/players" method="GET">
         <!-- Display radio buttons for each team,
              the value should be the team id
              and the displayed text should be:
              Name: <name>, City: <city>, Players: <number of players> -->
+        <!-- fix: exactly "Name: <name>, City: <city>, Players: <number of players>" as in the spec;
+             the league is shown in the table below -->
         <div th:each="team : ${teams}">
-            <input type="radio" th:name="teamId" th:value="${team.id}" required>
-            <span th:text="'Name: '+${team.name}+', City: '+${team.city}+', Players: '+${team.players.size()}+' League: '+${team.league.name}"></span>
+            <label>
+                <input type="radio" name="teamId" th:value="${team.id}" required>
+                <span th:text="'Name: ' + ${team.name} + ', City: ' + ${team.city}
+                        + ', Players: ' + ${team.players.size()}"></span>
+            </label>
         </div>
         <input type="submit" value="Submit">
     </form>
@@ -46,17 +52,26 @@
         <button type="submit">Filter</button>
     </form>
 
+    <!-- edit/delete are in a separate table, outside the radio form (HTML does not allow a form in a form) -->
     <table>
+        <tr>
+            <th>Name</th>
+            <th>City</th>
+            <th>Players</th>
+            <th>League</th>
+            <th></th>
+            <th></th>
+        </tr>
         <tr th:each="team : ${teams}">
             <td th:text="${team.name}"></td>
             <td th:text="${team.city}"></td>
             <td th:text="${team.players.size()}"></td>
-            <td th:text="${team.league.name}"></td>
+            <td th:text="${team.league != null} ? ${team.league.name} : '-'"></td>
             <td>
                 <a th:href="@{/teams/team-form/{id}(id=${team.id})}">Edit</a>
             </td>
             <td>
-                <form th:action="@{/teams/delete/{id}(id=${team.id})}" th:method="POST">
+                <form th:action="@{/teams/delete/{id}(id=${team.id})}" method="POST">
                     <button type="submit">Delete</button>
                 </form>
             </td>

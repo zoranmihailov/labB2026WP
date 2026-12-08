@@ -1,4 +1,4 @@
-package mk.ukim.finki.wp.labbwp.model;
+package mk.ukim.finki.wp.lab.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
@@ -6,28 +6,28 @@ import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Data
 @NoArgsConstructor
 @Entity
-public class Team {
+public class League {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    private String city;
-    @ManyToOne
-    private League league;
-    @OneToMany(mappedBy = "team")
+    private String country;
+    private String description;
+
+    @OneToMany(mappedBy = "league")
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    private List<Player> players;
+    private List<Team> teams = new ArrayList<>();
 
-    public  Team(String name, String city, League league) {
+    public League(String name, String country, String description) {
         this.name = name;
-        this.city = city;
-        this.league = league;
+        this.country = country;
+        this.description = description;
     }
 }

@@ -1,8 +1,8 @@
-package mk.ukim.finki.wp.labbwp.web.controller;
+package mk.ukim.finki.wp.lab.web.controller;
 
-import mk.ukim.finki.wp.labbwp.model.Team;
-import mk.ukim.finki.wp.labbwp.service.PlayerService;
-import mk.ukim.finki.wp.labbwp.service.TeamService;
+import mk.ukim.finki.wp.lab.model.Team;
+import mk.ukim.finki.wp.lab.service.PlayerService;
+import mk.ukim.finki.wp.lab.service.TeamService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 public class PlayerController {
     private final PlayerService playerService;
     private final TeamService teamService;
-    public PlayerController(PlayerService playerService,  TeamService teamService) {
+    public PlayerController(PlayerService playerService, TeamService teamService) {
         this.playerService = playerService;
         this.teamService = teamService;
     }
@@ -23,15 +23,15 @@ public class PlayerController {
     @GetMapping("/players")
     public String getPlayersPage(@RequestParam(required = false) Long teamId,
                                  @RequestParam(required = false) String errorMessage,
-                                 Model model){
-        if(teamId == null){
-            return  "redirect:/teams";
+                                 Model model) {
+        if (teamId == null) {
+            return "redirect:/teams";
         }
         Team team;
-        try{
+        try {
             team = teamService.findById(teamId);
-        }catch (IllegalArgumentException e){
-            return  "redirect:/teams?errorMessage="+ URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            return "redirect:/teams?errorMessage=" + URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
         }
         model.addAttribute("team", team);
         model.addAttribute("players", playerService.listPlayers());

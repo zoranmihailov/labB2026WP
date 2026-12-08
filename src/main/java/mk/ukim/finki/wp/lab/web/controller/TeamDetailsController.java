@@ -1,8 +1,7 @@
-package mk.ukim.finki.wp.labbwp.web.controller;
+package mk.ukim.finki.wp.lab.web.controller;
 
-import mk.ukim.finki.wp.labbwp.model.Team;
-import mk.ukim.finki.wp.labbwp.service.LeagueService;
-import mk.ukim.finki.wp.labbwp.service.TeamService;
+import mk.ukim.finki.wp.lab.model.Team;
+import mk.ukim.finki.wp.lab.service.TeamService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,30 +14,32 @@ import java.nio.charset.StandardCharsets;
 @Controller
 public class TeamDetailsController {
     private final TeamService teamService;
-    public  TeamDetailsController(TeamService teamService) {
+    public TeamDetailsController(TeamService teamService) {
         this.teamService = teamService;
     }
 
     @PostMapping("/teamDetails")
     public String addPlayerToTeam(@RequestParam Long teamId,
-                                  @RequestParam(required = false) Long playerId){
+                                  @RequestParam(required = false) Long playerId) {
         try {
             teamService.addPlayerToTeam(teamId, playerId);
         } catch (IllegalArgumentException e) {
-            return "redirect:/players?teamId="+teamId+"&errorMessage="+ URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
+            return "redirect:/players?teamId=" + teamId + "&errorMessage="
+                    + URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
         }
-        return "redirect:/teamDetails?teamId="+teamId;
+        // POST-Redirect-GET: F5 on the details page repeats the GET, not the POST
+        return "redirect:/teamDetails?teamId=" + teamId;
     }
 
     @GetMapping("/teamDetails")
-    public String getTeamDetailsPage(@RequestParam(required = false) Long teamId, Model model){
-        if(teamId == null){
+    public String getTeamDetailsPage(@RequestParam(required = false) Long teamId, Model model) {
+        if (teamId == null) {
             return "redirect:/teams";
         }
         Team team;
         try {
             team = teamService.findById(teamId);
-        }  catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
             return "redirect:/teams";
         }
         model.addAttribute("team", team);

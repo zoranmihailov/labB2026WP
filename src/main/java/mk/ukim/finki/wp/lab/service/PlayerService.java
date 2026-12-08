@@ -1,6 +1,6 @@
-package mk.ukim.finki.wp.labbwp.service;
+package mk.ukim.finki.wp.lab.service;
 
-import mk.ukim.finki.wp.labbwp.model.Player;
+import mk.ukim.finki.wp.lab.model.Player;
 
 import java.util.List;
 

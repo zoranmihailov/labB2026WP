@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Team Manager - Team form</title>
 </head>
 <body>
+
+<!-- one form for add and edit: team in the model -> edit, no team -> add -->
+<h1 th:text="${team != null} ? 'Edit team' : 'Add team'"></h1>
 
 <form th:action="${team != null} ? @{/teams/edit/{id}(id=${team.id})} : @{/teams/add}"
       method="post">
@@ -26,6 +29,8 @@
 
     <button type="submit">Submit</button>
 </form>
+
+<a th:href="@{/teams}">Back to teams</a>
 
 </body>
 </html>
